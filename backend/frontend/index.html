@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD App</title>
+</head>
+<body>
+  <h2>Add Student</h2>
+
+  <input id="name" placeholder="Name" />
+  <input id="age" placeholder="Age" />
+  <input id="course" placeholder="Course" />
+  <button onclick="addStudent()">Add Student</button>
+
+  <h2>Student List</h2>
+  <ul id="list"></ul>
+
+  <script>
+    const API = "http://localhost:2000/students";
+
+    async function addStudent() {
+      await fetch(API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          age: document.getElementById("age").value,
+          course: document.getElementById("course").value
+        })
+      });
+
+      loadStudents();
+    }
+
+    async function loadStudents() {
+      const res = await fetch(API);
+      const data = await res.json();
+
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      data.forEach(student => {
+        list.innerHTML += `<li>${student.name} - ${student.course}</li>`;
+      });
+    }
+
+    loadStudents();
+  </script>
+</body>
+</html>
